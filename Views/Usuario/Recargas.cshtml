@@ -1,0 +1,31 @@
+﻿@model IEnumerable<UserCafeSis.ServiceReferenceCS.Recarga>
+<h2>Historial de recargas</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-hover mt-3">
+        <thead class="table-warning">
+            <tr>
+                <th>ID</th>
+                <th>Monto</th>
+                <th>Método</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rec in Model)
+            {
+                <tr>
+                    <td>@rec.IdRecarga</td>
+                    <td>$@rec.Monto</td>
+                    <td>@rec.Metodo</td>
+                    <td>@rec.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted">No se encontraron recargas registradas.</p>
+}

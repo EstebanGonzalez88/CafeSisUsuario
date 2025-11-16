@@ -1,0 +1,39 @@
+﻿@model UserCafeSis.Models.UsuarioModel
+@{
+    ViewBag.Title = "Inicio - CafeSis";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="text-center mt-5">
+    <div class="card p-4" style="border-color:#ff9800;">
+
+        <h3 style="background-color:#ff9800; color:white; padding:10px; border-radius:6px;">
+            👋 Hola, @(Model?.Nombre ?? "usuario")
+        </h3>
+
+        <p class="mt-3">Tu saldo actual es:</p>
+
+        <h2 class="text-success">
+            $@(Model?.Saldo.ToString("0.00") ?? "0.00") MXN
+        </h2>
+
+        <div class="d-grid gap-2 col-6 mx-auto mt-4">
+            <a class="btn" href="/Usuario/Recargar" style="background-color:#ff9800; color:white;">
+                💰 Recargar Saldo
+            </a>
+            <a class="btn" href="/Usuario/Historial" style="background-color:#ff9800; color:white;">
+                🛍️ Ver Historial de Compras
+            </a>
+            <a class="btn" href="/Usuario/Recargas" style="background-color:#ff9800; color:white;">
+                📅 Ver Historial de Recargas
+            </a>
+        </div>
+
+        <a class="btn btn-outline-secondary mt-3" href="/Usuario/Logout">Cerrar sesión</a>
+    </div>
+</div>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-warning mt-3">@ViewBag.Mensaje</div>
+}

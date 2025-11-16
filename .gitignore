@@ -1,0 +1,27 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.cache
+*.log
+*.pdb
+
+# ASP.NET temp folders
+App_Data/
+FileContentIndex/
+
+# Build folders
+Debug/
+Release/
+
+# Others
+*.vsidx
+*.vscode
+*.dbmdl
+*.jfm
+
+# Publish files
+publish/
